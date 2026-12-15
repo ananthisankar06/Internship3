@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virundhu – Food delivery made for Chennai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0907;--card:#1f1611;--line:rgba(255,255,255,.09);--or:#ff7a1a;--yl:#ffc233;--tx:#fff6ea;--mu:#d2bfae}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;line-height:1.6}
+h1,h2,h3,.logo{font-family:'Baloo 2',sans-serif;line-height:1.1}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+h2{font-size:clamp(30px,5vw,46px);font-weight:700;margin-bottom:14px;max-width:560px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(13,9,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700}
+.logo i{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#d98a4a,#8a4a1f);display:grid;place-items:center;font-style:normal;font-size:16px}
+nav{display:flex;gap:28px;font-size:15px;color:var(--mu)}
+nav a:hover{color:var(--or)}
+.btn{background:var(--or);color:#1a0d02;font-weight:700;font-size:14px;padding:10px 18px;border-radius:99px}
+/* hero */
+.hero{padding:70px 0 60px;background:radial-gradient(ellipse at 15% 0,#3a210f 0,transparent 55%)}
+.hero .wrap,.story .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--mu);margin-bottom:20px}
+.pill b{width:9px;height:9px;border-radius:50%;background:var(--or)}
+.hero h1{font-size:clamp(42px,7vw,68px);font-weight:800;color:var(--or);margin-bottom:18px}
+.hero p{color:var(--mu);max-width:430px;margin-bottom:26px}
+.stores{display:flex;gap:12px;flex-wrap:wrap}
+.store{display:flex;align-items:center;gap:10px;background:#1a1310;border:1px solid var(--line);border-radius:99px;padding:10px 20px;font-size:11px;line-height:1.25;color:var(--mu)}
+.store span{font-size:20px}
+.store b{display:block;color:#fff;font-size:14px}
+.cta .store{background:#0d0907;border-color:#0d0907}
+/* phone video frame */
+.frame{width:100%;max-width:300px;aspect-ratio:9/16;margin:0 auto;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#3a210f,#140c07);box-shadow:0 30px 60px rgba(0,0,0,.5);position:relative;cursor:pointer}
+.frame video{width:100%;height:100%;object-fit:cover;display:block}
+.frame small{position:absolute;inset:auto 0 14px;text-align:center;color:var(--mu);font-size:12px;pointer-events:none;opacity:.8}
+/* stats */
+.stats{border-top:1px solid var(--line);background:#120d0a;padding:28px 0}
+.stats .wrap{display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px;text-align:center}
+.stats b{display:inline-block;border:1px dashed rgba(255,194,51,.4);background:rgba(255,194,51,.07);color:var(--yl);font-family:'Baloo 2';font-size:19px;padding:4px 16px;border-radius:12px;margin-bottom:6px}
+.stats p{font-size:13px;color:var(--mu)}
+/* story */
+.story .eyebrow{color:var(--mu)}
+.story p{color:var(--mu);margin-bottom:18px;max-width:470px}
+.story p strong{color:#fff}
+.tag{display:inline-block;border:1px dashed rgba(255,255,255,.3);border-radius:10px;padding:6px 14px;font-size:14px;color:var(--mu)}
+/* cards */
+.grid{display:grid;gap:18px;margin-top:34px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(160deg,#241912,#1a120d);border:1px solid var(--line);border-radius:22px;padding:24px}
+.num{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,122,26,.5);background:rgba(255,122,26,.15);color:var(--yl);font-family:'Baloo 2';font-weight:700;display:grid;place-items:center;margin-bottom:14px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{font-size:15px;color:var(--mu)}
+/* dishes */
+.dish{padding:0;overflow:hidden;border-radius:20px}
+.dish .img{height:165px;background:linear-gradient(135deg,#3a2415,#1a110b);display:grid;place-items:center;font-size:48px}
+.dish .img img{width:100%;height:100%;object-fit:cover;display:block}
+.dish .body{padding:16px 18px 18px}
+.dish h3{font-size:18px}
+.dish small{color:var(--mu);font-size:13px}
+.dish .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.price{color:var(--yl);font-family:'Baloo 2';font-weight:700;font-size:19px}
+.add{background:none;border:1px solid var(--or);color:var(--or);font:700 13px 'DM Sans';padding:9px 16px;border-radius:99px;cursor:pointer}
+.add:hover{background:var(--or);color:#1a0d02}
+/* offers */
+.offer{border:1px dashed rgba(255,122,26,.5);border-radius:18px;padding:22px;background:linear-gradient(160deg,#1c130d,#120c08)}
+.offer p{font-size:15px;margin-bottom:16px}
+.code{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--yl);background:rgba(255,194,51,.14);border:1px solid rgba(255,194,51,.4);padding:6px 14px;border-radius:99px;cursor:pointer}
+/* cta */
+.cta{background:linear-gradient(135deg,#ff7a1a,#ffa63d 60%,#ffc233);border-radius:28px;padding:70px 20px;text-align:center;color:#1a0d02}
+.cta h2{margin:0 auto 10px;max-width:none;font-size:clamp(34px,6vw,52px)}
+.cta p{margin-bottom:26px}
+.cta .stores{justify-content:center}
+/* footer */
+footer{background:#160f0b;border-top:1px solid var(--line);padding:50px 0 24px;margin-top:60px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:30px}
+footer h4{font-size:14px;margin-bottom:14px}
+footer li{list-style:none;margin-bottom:10px;color:var(--mu);font-size:15px}
+footer li a:hover{color:var(--or)}
+footer .copy{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;font-size:13px;color:var(--mu)}
+@media(max-width:800px){
+ nav{display:none}
+ .hero .wrap,.story .wrap{grid-template-columns:1fr}
+ .g3,.g4{grid-template-columns:1fr 1fr}
+ .fgrid{grid-template-columns:1fr}
+}
+@media(max-width:520px){.g3,.g4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="#top" class="logo"><i>🍲</i>Virundhu</a>
+  <nav><a href="#story">Our story</a><a href="#special">Special</a><a href="#offers">Offers</a></nav>
+  <a href="#download" class="btn">Get the app</a>
+</div></header>
+
+<!-- HERO (video #1) -->
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="pill"><b></b>Now serving Chennai</div>
+    <h1>Your next favourite meal is on the stove.</h1>
+    <p>Biryani, dosa and more, cooked fresh in Chennai kitchens and delivered fast.</p>
+    <div class="stores">
+      <a href="#" class="store"><span>🍎</span><div>DOWNLOAD ON THE<b>App Store</b></div></a>
+      <a href="#" class="store"><span style="color:var(--yl)">▶</span><div>GET IT ON<b>Google Play</b></div></a>
+    </div>
+  </div>
+  <div class="frame" title="Double-click to preview a video from your device">
+    <video src="C:\Users\Ananthi\Downloads\final.mp4" autoplay muted loop playsinline></video>
+  </div>
+</div></section>
+
+<div class="stats"><div class="wrap">
+  <div><b>4.3</b><p>Average app store rating</p></div>
+  <div><b>100 + orders delivered</b><p>Across Chennai so far</p></div>
+  <div><b>10 +</b><p>Neighbourhood kitchens onboard</p></div>
+</div></div>
+
+<!-- STORY (video #2) -->
+<section class="story" id="story"><div class="wrap">
+  <div>
+    <div class="eyebrow">Our story</div>
+    <h2 style="color:#fff">A feast with your name on it</h2>
+    <p><strong>Virundhu</strong> is Tamil for a feast laid out for guests — the spread you put together when someone you love walks through the door. We built this app to carry that welcome to every Chennai doorstep, one hot box at a time.</p>
+    <span class="tag">[FOUNDING STORY]</span>
+  </div>
+  <div class="frame" title="Double-click to preview a video from your device">
+    <video src="C:\Users\Ananthi\OneDrive\画像\Camera Roll\WhatsApp Video 2026-12-15 at 8.44.24 AM.mp4" autoplay muted loop playsinline></video>
+  </div>
+</div></section>
+
+<section id="special"><div class="wrap">
+  <div class="eyebrow">What makes us special</div>
+  <h2>Three reasons the food arrives right</h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">01</div><h3>Cooked when you order</h3><p>Kitchens start your meal after you tap, so it reaches you fresh and hot.</p></div>
+    <div class="card"><div class="num">02</div><h3>Your area's kitchens</h3><p>Neighbourhood favourites close to you, from crisp dosa to slow dum biryani.</p></div>
+    <div class="card"><div class="num">03</div><h3>Follow it to your door</h3><p>Live tracking shows your rider on the map until the doorbell rings.</p></div>
+  </div>
+</div></section>
+
+<section id="popular"><div class="wrap">
+  <div class="eyebrow">Popular dishes</div>
+  <h2>What Chennai is ordering tonight</h2>
+  <p style="color:var(--mu)">Four of the plates that leave our kitchens most often.</p>
+  <div class="grid g4">
+    <div class="card dish"><div class="img"><img src="C:\Users\Ananthi\OneDrive\画像\Screenshots\Screenshot 2026-12-15 114847.png" alt="Chicken Dum Biryani" ></div><div class="body"><h3>Chicken Dum Biryani</h3><small>[SS Briyani]</small><div class="row"><span class="price">₹249</span><button class="add">Add to cart</button></div></div></div>
+    <div class="card dish"><div class="img"><img src="C:\Users\Ananthi\OneDrive\画像\Screenshots\Screenshot 2026-12-15 120027.png" alt="Ghee Roast Dosa" ></div><div class="body"><h3>Ghee Roast Dosa</h3><small>[Chennai Kitchens]</small><div class="row"><span class="price">₹99</span><button class="add">Add to cart</button></div></div></div>
+    <div class="card dish"><div class="img"><img src="C:\Users\Ananthi\OneDrive\画像\Screenshots\Screenshot 2026-12-15 115749.png" alt="Classic Chicken Burger" ></div><div class="body"><h3>Classic Chicken Burger</h3><small>[Classic Kitchen]</small><div class="row"><span class="price">₹179</span><button class="add">Add to cart</button></div></div></div>
+    <div class="card dish"><div class="img"><img src="C:\Users\Ananthi\OneDrive\画像\Screenshots\Screenshot 2026-12-15 115355.png" alt="Filter Coffee" ></div><div class="body"><h3>Filter Coffee</h3><small>[Sangeetha Restaurant]</small><div class="row"><span class="price">₹49</span><button class="add">Add to cart</button></div></div></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>Dinner in three taps</h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">1</div><h3>Pick your dish</h3><p>Browse kitchens near you and add what you fancy.</p></div>
+    <div class="card"><div class="num">2</div><h3>Place your order</h3><p>Confirm your address, pay your way and send it off.</p></div>
+    <div class="card"><div class="num">3</div><h3>Track and enjoy</h3><p>Follow your rider live, then dig in while it is hot.</p></div>
+  </div>
+</div></section>
+
+<section id="offers"><div class="wrap">
+  <div class="eyebrow">Offers and extras</div>
+  <h2>Codes worth tapping in</h2>
+  <p style="color:var(--mu)">Apply any of these at checkout in the app.</p>
+  <div class="grid g3">
+    <div class="offer"><p>50% off your first order, up to ₹100.</p><span class="code">FIRSTFEAST</span></div>
+    <div class="offer"><p>Free delivery on orders above ₹299.</p><span class="code">FREEDEL</span></div>
+    <div class="offer"><p>Refer a friend: you both get ₹75 off.</p><span class="code">FRIEND75</span></div>
+    <div class="offer"><p>Combo meals: meal and drink bundles from ₹149.</p><span class="code">COMBO149</span></div>
+    <div class="offer"><p>Student and office lunch: weekly plan of 5 lunches from ₹699.</p><span class="code">LUNCH5</span></div>
+    <div class="offer"><p>Virundhu points: earn 1 point per ₹10, redeem on your next order.</p><span class="code">POINTS</span></div>
+  </div>
+</div></section>
+
+<!-- MENU VIDEO (slide before last) -->
+<section class="story" id="menu"><div class="wrap">
+  <div>
+    <div class="eyebrow">From our kitchens</div>
+    <h2 style="color:#fff">Watch it being made</h2>
+    <p>Fresh off the stove and into your box. See what is cooking in our Chennai kitchens right now.</p>
+  </div>
+  <div class="frame">
+    <video src= "C:\Users\Ananthi\OneDrive\画像\Camera Roll\WhatsApp Video 2026-12-15 at 8.46.48 AM.mp4" autoplay muted loop playsinline controls></video>
+  </div>
+</div></section>
+
+<section id="download" style="padding-bottom:0"><div class="wrap">
+  <div class="cta">
+    <h2>Your feast is a tap away</h2>
+    <p>Download Virundhu and get dinner moving.</p>
+    <div class="stores">
+      <a href="#" class="store" style="color:#ddd"><span>🍎</span><div>DOWNLOAD ON THE<b>App Store</b></div></a>
+      <a href="#" class="store" style="color:#ddd"><span style="color:var(--yl)">▶</span><div>GET IT ON<b>Google Play</b></div></a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a href="#top" class="logo"><i>🍲</i>Virundhu</a><p style="color:var(--mu);margin-top:14px">Food delivery made for Chennai.</p></div>
+    <div><h4>Product</h4><ul><li><a href="#special">Special</a></li><li><a href="#how">How it works</a></li><li><a href="#offers">Offers</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#story">Our story</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li></ul></div>
+  </div>
+  <div class="copy">© 2026 Virundhu. [LEGAL ENTITY NAME]</div>
+</div></footer>
+
+<script>
+// Offer codes: click to copy
+document.querySelectorAll('.code').forEach(c=>c.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(c.textContent);const t=c.textContent;c.textContent='COPIED';setTimeout(()=>c.textContent=t,900)});
+// Quick preview: double-click a video frame to pick a video from your gallery/device (preview only, not saved)
+document.querySelectorAll('.frame').forEach(f=>f.ondblclick=()=>{
+  const i=document.createElement('input');i.type='file';i.accept='video/*';
+  i.onchange=()=>{const v=f.querySelector('video');v.src=URL.createObjectURL(i.files[0]);v.play()};i.click();
+});
+</script>
+</body>
+</html>
