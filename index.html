@@ -226,10 +226,7 @@ footer .copy{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;f
 // Offer codes: click to copy
 document.querySelectorAll('.code').forEach(c=>c.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(c.textContent);const t=c.textContent;c.textContent='COPIED';setTimeout(()=>c.textContent=t,900)});
 // Quick preview: double-click a video frame to pick a video from your gallery/device (preview only, not saved)
-document.querySelectorAll('.frame').forEach(f=>f.ondblclick=()=>{
-  const i=document.createElement('input');i.type='file';i.accept='video/*';
-  i.onchange=()=>{const v=f.querySelector('video');v.src=URL.createObjectURL(i.files[0]);v.play()};i.click();
-});
+
 </script>
 </body>
 </html>
