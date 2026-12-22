@@ -92,6 +92,52 @@ footer .copy{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;f
  .g3,.g4{grid-template-columns:1fr 1fr}
  .fgrid{grid-template-columns:1fr}
 }
+/* SEARCH BAR */
+.search-box {
+    margin: 25px 0;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--or);
+    background: var(--card);
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+/* CART DESIGN */
+.cart-section {
+    margin-top: 30px;
+    padding: 25px;
+    background: var(--card);
+    border-radius: 18px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-item button {
+    background: var(--or);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cart-total {
+    color: var(--yl);
+    font-size: 22px;
+    margin-top: 20px;
+}
+
 @media(max-width:520px){.g3,.g4{grid-template-columns:1fr}}
 </style>
 </head>
@@ -120,6 +166,25 @@ footer .copy{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;f
     </video>
   </div>
 </div></section>
+
+<section id="cart">
+    <div class="wrap">
+        <div class="cart-section">
+
+            <h2>🛒 Your Cart</h2>
+
+            <div id="cartItems">
+                Your cart is empty.
+            </div>
+
+            <div class="cart-total">
+                Total: ₹<span id="cartTotal">0</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
 
 <div class="stats"><div class="wrap">
   <div><b>4.3</b><p>Average app store rating</p></div>
@@ -156,6 +221,14 @@ footer .copy{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;f
   <div class="eyebrow">Popular dishes</div>
   <h2>What Chennai is ordering tonight</h2>
   <p style="color:var(--mu)">Four of the plates that leave our kitchens most often.</p>
+  <div class="search-box">
+    <input
+        type="text"
+        id="foodSearch"
+        placeholder="🔍 Search your favourite food..."
+    >
+  </div>
+
   <div class="grid g4">
     <div class="card dish"><div class="img"><img src="./Screenshot 2026-12-15 114847.png" alt="Chicken Dum Biryani" ></div><div class="body"><h3>Chicken Dum Biryani</h3><small>[SS Briyani]</small><div class="row"><span class="price">₹249</span><button class="add">Add to cart</button></div></div></div>
     <div class="card dish"><div class="img"><img src="./Screenshot 2026-12-15 120027.png" alt="Ghee Roast Dosa" ></div><div class="body"><h3>Ghee Roast Dosa</h3><small>[Chennai Kitchens]</small><div class="row"><span class="price">₹99</span><button class="add">Add to cart</button></div></div></div>
@@ -226,6 +299,127 @@ footer .copy{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;f
 // Offer codes: click to copy
 document.querySelectorAll('.code').forEach(c=>c.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(c.textContent);const t=c.textContent;c.textContent='COPIED';setTimeout(()=>c.textContent=t,900)});
 // Quick preview: double-click a video frame to pick a video from your gallery/device (preview only, not saved)
+
+
+// SEARCH FUNCTION
+document.getElementById("foodSearch").addEventListener("input", function() {
+
+    let search = this.value.toLowerCase();
+
+    document.querySelectorAll(".dish").forEach(dish => {
+
+        let name = dish.querySelector("h3").textContent.toLowerCase();
+
+        dish.style.display = name.includes(search) ? "" : "none";
+
+    });
+
+});
+
+
+// ADD TO CART
+let cart = [];
+
+document.querySelectorAll(".add").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        let dish = this.closest(".dish");
+
+        let name = dish.querySelector("h3").textContent;
+
+        let price = Number(
+            dish.querySelector(".price").textContent.replace("₹", "")
+        );
+
+        let existing = cart.find(item => item.name === name);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+
+        displayCart();
+
+    });
+
+});
+
+
+// DISPLAY CART
+function displayCart() {
+
+    let cartItems = document.getElementById("cartItems");
+
+    let total = 0;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.textContent = "Your cart is empty.";
+    }
+
+    cart.forEach((item, index) => {
+
+        total += item.price * item.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+
+                <div>
+                    <b>${item.name}</b>
+                    <p>₹${item.price} × ${item.quantity}</p>
+                </div>
+
+                <div>
+                    <button onclick="changeQty(${index}, 1)">+</button>
+
+                    ${item.quantity}
+
+                    <button onclick="changeQty(${index}, -1)">-</button>
+
+                    <button onclick="removeItem(${index})">Remove</button>
+                </div>
+
+            </div>
+        `;
+
+    });
+
+    document.getElementById("cartTotal").textContent = total;
+
+}
+
+
+// CHANGE QUANTITY
+function changeQty(index, amount) {
+
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    displayCart();
+
+}
+
+
+// REMOVE ITEM
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    displayCart();
+
+}
+
+
 
 </script>
 </body>
